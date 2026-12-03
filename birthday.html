@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Joice ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #48202f 0%, transparent 55%),
+        linear-gradient(145deg, #09070b, #160b12 55%, #09070b);
+    color: #f4dce3;
+    font-family: Georgia, serif;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    min-height: 480px;
+    padding: 45px 25px;
+    text-align: center;
+    border: 1px solid #754052;
+    border-radius: 22px;
+    background: rgba(24, 14, 21, 0.94);
+    box-shadow:
+        0 0 35px rgba(156, 65, 98, 0.16),
+        inset 0 0 25px rgba(255, 220, 235, 0.025);
+}
+
+.top-text {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #c18a9e;
+    margin-bottom: 30px;
+}
+
+.heading {
+    font-size: clamp(36px, 8vw, 60px);
+    color: #e9b5c6;
+    margin-bottom: 12px;
+    text-shadow: 0 0 18px rgba(222, 140, 170, 0.3);
+}
+
+.heading span,
+.name span {
+    display: inline-block;
+    opacity: 0;
+    animation: jumpLetter 0.65s ease forwards;
+}
+
+.name {
+    font-size: clamp(36px, 10vw, 65px);
+    letter-spacing: 8px;
+    color: #c87995;
+    margin: 15px 0 30px;
+    text-shadow: 0 0 18px rgba(200, 100, 140, 0.25);
+}
+
+.decorations {
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+.tamil {
+    font-size: clamp(21px, 5vw, 28px);
+    font-weight: bold;
+    color: #f0c1d0;
+    margin: 25px 0 18px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.wish {
+    max-width: 490px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #d9bdc8;
+    white-space: pre-line;
+    min-height: 120px;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #c18a9e;
+    font-size: 16px;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 9s;
+}
+
+@keyframes jumpLetter {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.5);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.15);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+    <div class="card">
+
+        <div class="top-text">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+
+        <div class="heading" id="heading"></div>
+
+        <div class="name" id="name"></div>
+
+        <div class="decorations">♡ ✦ ♡</div>
+
+        <div class="tamil" id="tamil"></div>
+
+        <div class="wish" id="wish"></div>
+
+        <div class="signature">
+            With endless love & prayers ♡
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function showJumpingText(elementId, text, delay) {
+    const element = document.getElementById(elementId);
+
+    [...text].forEach((letter, index) => {
+        const span = document.createElement("span");
+        span.textContent = letter === " " ? "\u00A0" : letter;
+        span.style.animationDelay = (delay + index * 0.13) + "s";
+        element.appendChild(span);
+    });
+}
+
+function typeText(elementId, text, speed, startDelay) {
+    const element = document.getElementById(elementId);
+
+    setTimeout(() => {
+        let index = 0;
+
+        function writeLetter() {
+            if (index < text.length) {
+                element.textContent += text[index];
+                index++;
+                setTimeout(writeLetter, speed);
+            }
+        }
+
+        writeLetter();
+    }, startDelay);
+}
+
+showJumpingText("heading", "Happy Birthday", 1);
+showJumpingText("name", "JOICE", 3.3);
+
+typeText(
+    "tamil",
+    "இனிய பிறந்தநாள் வாழ்த்துகள் என்னவளே...",
+    110,
+    5200
+);
+
+typeText(
+    "wish",
+    "May your life always bloom with happiness, love and beautiful moments.\n\nStay blessed and keep smiling! ♡",
+    45,
+    10500
+);
+
+</script>
+
+</body>
+</html>

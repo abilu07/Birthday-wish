@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter For JOY</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #E8D5D5;
+    font-family: Georgia, serif;
+    color: #68434B;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+}
+
+/* TOP TITLE */
+
+.top-title {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #89515F;
+    margin-bottom: 30px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 290px;
+    height: 190px;
+    background: #A76D78;
+    margin: 45px auto 25px;
+    position: relative;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px #603b443b;
+    transition: 0.8s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-top: 115px solid #BF8991;
+    transform-origin: top;
+    transition: 0.8s;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 72px;
+    left: 125px;
+    color: #FFF5F2;
+    font-size: 38px;
+    z-index: 4;
+}
+
+.envelope.open {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.env-text {
+    position: absolute;
+    top: 135px;
+    width: 100%;
+    color: #FFF5F2;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    background: #89515F;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    letter-spacing: 2px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #68434B;
+    transform: translateY(-3px);
+}
+
+/* LETTER PAPER WITH FULL BACKGROUND IMAGE */
+
+.letter {
+    display: none;
+    width: 100%;
+    min-height: 650px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+
+    background-color: #FFF5F2;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 245, 242, 0.30),
+            rgba(255, 245, 242, 0.30)
+        ),
+        url("images/bg.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid #D8B3B5;
+    box-shadow: 0 15px 40px #603b4435;
+
+    animation: reveal 1.2s ease;
+}
+
+/* LETTER CONTENT */
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+    padding: 45px 32px;
+    text-align: left;
+}
+
+.letter-heading {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #89515F;
+    margin-bottom: 35px;
+}
+
+.greeting {
+    font-size: 25px;
+    font-style: italic;
+    margin-bottom: 25px;
+    color: #68434B;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 2.1;
+    color: #68434B;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 2;
+    margin-top: 30px;
+    color: #68434B;
+}
+
+.final-note {
+    border-top: 1px dashed #D8B3B5;
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 22px;
+    line-height: 2;
+    font-size: 14px;
+    color: #89515F;
+}
+
+/* DECORATIONS */
+
+.flower {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 25px;
+    color: #A76D78;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bottom-flower {
+    position: absolute;
+    bottom: 12px;
+    left: 18px;
+    font-size: 23px;
+    color: #A76D78;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ANIMATION */
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NEXT PAGE */
+
+.next-section {
+    display: none;
+    margin: 25px auto;
+    animation: reveal 1s ease;
+}
+
+.next-section p {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #89515F;
+    margin-bottom: 18px;
+}
+
+.footer {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #89515F;
+    margin-top: 35px;
+}
+
+/* MOBILE */
+
+@media(max-width: 400px) {
+
+    .letter-content {
+        padding: 42px 22px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .letter {
+        min-height: 650px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-title">
+        A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope" id="envelope">
+        <div class="env-text">FOR JOICE ♡</div>
+    </div>
+
+    <button id="openBtn" onclick="openLetter()">
+        OPEN MY LETTER ♡
+    </button>
+
+    <!-- LETTER -->
+
+    <div class="letter" id="letter">
+
+        <div class="flower">✿</div>
+
+        <div class="letter-content">
+
+            <div class="letter-heading">
+                THIS IS FOR YOU
+            </div>
+
+            <div class="greeting">
+                Dear JOYOO ♡
+            </div>
+
+            <div class="message">
+
+                
+        Joyoooo😍......
+
+Epti irukka ma...Innaiku mdm neraya ethirparpugalaoda
+ iruppinganu ninaiken...ma😇....
+ etho ithu abi ahla mudinjathu sariya.....
+ ..ennoda joy kaga❤️......ne eppavum happy ah irukkanum da...... 
+ 
+ Kadavuloda blessings unakku athigamavey irukku ma..... 
+ Kandippa eppavum irukkum da✝️✨..... 
+ Ithana varusama namma piranthathula irunthu onna irukom aana
+  valara valara namma bond ovvoru stage ah nalla padiya valanthuttu
+   irukku da💞..... Still athu iptiye continue aaganum da🫂... 
+   evlooo friends venalum varalam namakku but eppavum  enna 
+   aanalum oruthangala patha ok va feel aagum aptinu ninaikka
+    koodiya person ne ma..... Namma evloovo sanda potrukom hostella...
+     Senthu dance , song, fun nu namakku illatha memories illa da..... 
+     Atha ninacha enakku kannulam kalanguthu loosu🥹🤝...... 
+     Rmba miss panren antha days ah... Thirumba kidaikkatha
+      nu irukku da✨............ Unnoda life la kastam varathunu
+       solla matten da... Aana enna vanthalum paathukkalam ne strong
+        ah iru da.... Sariya...... Athellam thairiyam face pannipom da...... 
+        Now a days ne rmba lonely ah adikadi feel panra ma...
+         Reason theiryama kooda da..... Ethachum ninachu worry 
+         pannatha ma  nan irukken loosu 🫂❤️......... Call la enna
+          pesanu namakku theiryathu aana nerla neraya pesuvom da... 
+          Antha bond eppavumey spl than da.... Ne eppo lonely ah feel 
+          pannalum illa abi ah miss pannaloo Mudinja itha paaru da.....
+
+I am always be with you my dear Thangamey ❤️‍🩹😇
+
+<br><br>
+Happy Birthday My Dear Joyooo🫂💋
+            </div>
+
+            <div class="signature">
+                With lots of love,<br>
+                Your Abi ♡
+            </div>
+
+        </div>
+
+        <div class="bottom-flower">✿</div>
+
+    </div>
+
+    <!-- BIRTHDAY BUTTON -->
+
+    <div class="next-section" id="nextSection">
+
+        <p>WAIT... THERE IS ONE MORE THING! ♡</p>
+
+        <button onclick="goBirthday()">
+            A LITTLE MORE FOR YOU →
+        </button>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE · JUST FOR YOU
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    document.getElementById("openBtn")
+        .style.display = "none";
+
+    setTimeout(function() {
+
+        document.getElementById("letter")
+            .style.display = "block";
+
+        document.getElementById("nextSection")
+            .style.display = "block";
+
+        document.getElementById("letter")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    }, 650);
+
+}
+
+function goBirthday() {
+
+    window.location.href = "birthday.html";
+
+}
+
+</script>
+
+</body>
+</html>

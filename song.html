@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for You, Joice ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F8EDE3;
+    font-family: Georgia, serif;
+    color: #65483F;
+    min-height: 100vh;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.container {
+    max-width: 520px;
+    margin: auto;
+}
+
+.heading {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #80564A;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 25px;
+    color: #98766A;
+}
+
+.poster {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #9B776633;
+    border: 5px solid #FFF9F3;
+}
+
+.voice-card {
+    background: #FFF9F3;
+    margin-top: 25px;
+    padding: 25px 18px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #9B776622;
+}
+
+.voice-card h2 {
+    font-size: 23px;
+    color: #80564A;
+    margin-bottom: 10px;
+}
+
+.voice-card p {
+    font-size: 14px;
+    color: #98766A;
+    margin-bottom: 20px;
+}
+
+audio {
+    width: 100%;
+    height: 45px;
+}
+
+.bottom-text {
+    margin-top: 25px;
+    font-size: 16px;
+    font-style: italic;
+    color: #98766A;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #C58F79;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.back:hover {
+    background: #A87562;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="heading">A Song for You ♡</h1>
+
+    <p class="subtitle">
+        A little something, made with love...
+    </p>
+
+    <!-- Poster Image -->
+    <img
+        src="images/poster.jpeg"
+        alt="A special birthday poster for Joice"
+        class="poster"
+    >
+
+    <!-- Voice Recording -->
+    <div class="voice-card">
+
+        <h2>Just for You, Joice ♡</h2>
+
+        <p>
+            A little voice, just for you.
+        </p>
+
+        <audio controls preload="metadata">
+            <source
+                src="audio/joice-voice.mp3"
+                type="audio/mpeg"
+            >
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+    <p class="bottom-text">
+        Some words are best heard from the heart ♡
+    </p>
+
+    <a href="letter.html" class="back">
+        AND THEN
+    </a>
+
+</div>
+
+</body>
+</html>

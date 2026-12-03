@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Some Words for You</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #28203c, #151221 55%, #090812);
+    color: #eee0ff;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: #fff8e9;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #e9d8ff;
+    animation: blink 3s infinite ease-in-out;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    color: #eee8ff;
+    opacity: .4;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.small-title {
+    color: #c6a66e;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 37px);
+    font-weight: normal;
+    color: #eee0ff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #bfb1d0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.poem-card {
+    width: 100%;
+    max-width: 600px;
+    padding: 38px 25px;
+    background: #211b32;
+    border: 1px solid #c6a66e55;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px #00000055;
+    animation: appear 1.5s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.poem {
+    color: #e1d6ed;
+    font-size: 17px;
+    line-height: 2.2;
+    white-space: pre-line;
+}
+
+.heart {
+    color: #c6a66e;
+    font-size: 22px;
+    margin-top: 25px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #c6a66e, #9e8051);
+    color: #17101f;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #c6a66e33;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.back {
+    margin-top: 25px;
+    color: #b9a6ce;
+    text-decoration: none;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<div class="container">
+
+    <p class="small-title">A FEW WORDS FROM MY HEART</p>
+
+    <h1>நம் நட்பு</h1>
+
+    <p class="subtitle">உனக்காக சில வரிகள் ♡</p>
+
+    <div class="poem-card">
+
+        <div class="poem">
+காலங்கள் மாறினாலும்,
+காட்சிகள் மாறினாலும்,
+சில நினைவுகள் மட்டும் மாறுவதில்லை...
+
+சின்னச் சின்ன சிரிப்புகளில் தொடங்கி,
+எண்ணற்ற நினைவுகளாக வளர்ந்து,
+இன்று வரை தொடரும் ஓர் அழகான பயணம்...
+
+சொல்ல ஆயிரம் கதைகள் இருந்தாலும்,
+எழுத சில வரிகள் மட்டுமே போதும்...
+
+ஏனெனில்,
+சில உறவுகள் வார்த்தைகளால் விவரிக்க முடியாதவை.
+அப்படிப்பட்ட ஓர் அழகான உறவு நீ!
+        </div>
+
+        <div class="heart">♡</div>
+
+    </div>
+
+    <button onclick="location.href='song.html'">
+        உனக்காக ஒரு பாடல் ♡
+    </button>
+
+    <a class="back" href="memories.html">
+        ← Back to Memories
+    </a>
+
+</div>
+
+<script>
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    sky.appendChild(star);
+}
+
+for (let i = 0; i < 18; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.fontSize = (7 + Math.random() * 9) + "px";
+    snow.style.animationDuration = (8 + Math.random() * 12) + "s";
+    snow.style.animationDelay = Math.random() * 10 + "s";
+
+    sky.appendChild(snow);
+}
+</script>
+
+</body>
+</html>

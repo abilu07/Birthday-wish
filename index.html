@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Story of Us</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #28203c 0%, #151221 48%, #090812 100%);
+    color: #f5edf9;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* STAR BACKGROUND */
+
+#sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: #fff8e9;
+    border-radius: 50%;
+    animation: blink 2.5s infinite ease-in-out;
+    box-shadow: 0 0 8px #e9d8ff;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* SNOW */
+
+.snow {
+    position: absolute;
+    top: -10px;
+    color: #eee8ff;
+    opacity: 0.5;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* CENTER CONTENT */
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.content {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.content.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.small-title {
+    color: #d6c1ed;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 58px);
+    font-weight: normal;
+    color: #eee0ff;
+    line-height: 1.25;
+    text-shadow: 0 0 20px #b89be966;
+}
+
+.line {
+    width: 75px;
+    height: 1px;
+    background: #d4b77b;
+    margin: 28px auto;
+}
+
+.message {
+    color: #c9bfd7;
+    font-size: 16px;
+    line-height: 2;
+    max-width: 430px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 38px;
+    padding: 14px 35px;
+    background: linear-gradient(135deg, #c6a66e, #9e8051);
+    color: #17101f;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.4s;
+    box-shadow: 0 0 20px #c6a66e33;
+}
+
+.button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #d6b77c88;
+}
+
+.footer {
+    color: #9487a7;
+    font-size: 12px;
+    margin-top: 50px;
+    letter-spacing: 1px;
+}
+
+/* CONTENT DELAY */
+
+.content {
+    animation: reveal 1.5s ease 3s forwards;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<div class="container">
+    <div class="content">
+
+        <p class="small-title">
+            A SPECIAL LITTLE PLACE
+        </p>
+
+        <h1>
+            Just Us<br>
+            ABIJOY ♡
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="message">
+            Some memories never fade...<br>
+            Some people make life beautiful<br>
+            just by being in it.
+        </p>
+
+        <a href="memories.html" class="button">
+            START OUR STORY ♡
+        </a>
+
+        <p class="footer">
+            Made with love, just for you.
+        </p>
+
+    </div>
+</div>
+
+<script>
+
+/* CREATE RANDOM STARS */
+
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    sky.appendChild(star);
+}
+
+/* LIGHT CHRISTMAS SNOW */
+
+for (let i = 0; i < 18; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.fontSize = (7 + Math.random() * 9) + "px";
+    snow.style.animationDuration = (8 + Math.random() * 12) + "s";
+    snow.style.animationDelay = Math.random() * 10 + "s";
+
+    sky.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>

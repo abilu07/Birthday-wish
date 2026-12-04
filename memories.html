@@ -40,9 +40,7 @@
         }
 
         @keyframes blink {
-
-            0%,
-            100% {
+            0%, 100% {
                 opacity: .15;
                 transform: scale(.7);
             }
@@ -53,7 +51,7 @@
             }
         }
 
-        /* LIGHT CHRISTMAS SNOW */
+        /* SOFT SNOW */
 
         .snow {
             position: absolute;
@@ -212,22 +210,25 @@
             box-shadow: 0 0 25px #d6b77c88;
         }
 
-        /* VIDEO PLAYER */
+        /* REDUCED VIDEO PLAYER SIZE */
 
         .video-box {
             display: none;
             margin: 25px auto;
-            max-width: 700px;
+            max-width: 480px;
+            width: 85%;
             background: #211b32;
-            padding: 12px;
+            padding: 8px;
             border-radius: 15px;
             border: 1px solid #c6a66e55;
         }
 
         video {
             width: 100%;
+            max-height: 280px;
             display: block;
             border-radius: 9px;
+            object-fit: contain;
         }
 
         .continue {
@@ -254,6 +255,15 @@
 
             .container {
                 padding-top: 60px;
+            }
+
+            .video-box {
+                width: 90%;
+                max-width: 380px;
+            }
+
+            video {
+                max-height: 240px;
             }
         }
     </style>
@@ -308,7 +318,7 @@
                 <h3>Innocent Days</h3>
 
                 <p>
-                    Some bonds begin before we 
+                    Some bonds begin before we
                     even understand them.
                 </p>
 
@@ -352,7 +362,7 @@
         </div>
 
         <a class="back" href="notes.html">
-            To  be continued 
+            To be continued
         </a>
 
     </div>
@@ -378,13 +388,14 @@
             star.style.top = Math.random() * 100 + "%";
 
             star.style.animationDelay = Math.random() * 3 + "s";
+
             star.style.animationDuration =
                 (2 + Math.random() * 3) + "s";
 
             sky.appendChild(star);
         }
 
-        /* SOFT CHRISTMAS SNOW */
+        /* SOFT SNOW */
 
         for (let i = 0; i < 18; i++) {
 
@@ -439,5 +450,4 @@
     </script>
 
 </body>
-
 </html>
